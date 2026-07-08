@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+websockets
+tensorflow
+mediapipe
+opencv-python
+language-tool-python
+numpy
+keyboard
+scikit-learn

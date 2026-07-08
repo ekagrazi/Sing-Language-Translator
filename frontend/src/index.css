@@ -1,0 +1,198 @@
+/* ── Google Font ────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* ── Design tokens ──────────────────────────────────────────────── */
+:root {
+  --color-primary: #7c3aed;
+  --color-primary-light: #a78bfa;
+  --color-primary-glow: rgba(124, 58, 237, 0.35);
+  --color-accent: #06d6a0;
+  --color-accent-glow: rgba(6, 214, 160, 0.3);
+  --color-cyber: #00f0ff;
+  --color-cyber-glow: rgba(0, 240, 255, 0.2);
+  --color-hot: #ff006e;
+  --color-hot-glow: rgba(255, 0, 110, 0.25);
+  --color-surface: #07080f;
+  --color-surface-raised: #0d1020;
+  --color-surface-card: #111530;
+  --color-surface-lighter: #1a1f40;
+  --color-border: rgba(124, 58, 237, 0.15);
+  --color-text: #eef2ff;
+  --color-text-muted: #6b7db3;
+  --glass-bg: rgba(13, 16, 32, 0.75);
+  --glass-border: rgba(124, 58, 237, 0.12);
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── Base reset ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Animated background ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 15%, rgba(124, 58, 237, 0.15), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 75%, rgba(0, 240, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 50% 50%, rgba(255, 0, 110, 0.05), transparent 60%);
+}
+
+/* Grid overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-surface-lighter); border-radius: 2px; }
+
+/* ── Glass card ─────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ── Neon-bordered card ─────────────────────────────────────────── */
+.neon-card {
+  position: relative;
+  background: var(--color-surface-card);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.neon-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-cyber), var(--color-hot), var(--color-primary));
+  background-size: 300% 300%;
+  animation: gradient-rotate 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes gradient-rotate {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── Glow effects ───────────────────────────────────────────────── */
+.glow-purple { box-shadow: 0 0 30px var(--color-primary-glow), inset 0 0 30px rgba(124, 58, 237, 0.05); }
+.glow-cyan   { box-shadow: 0 0 25px var(--color-cyber-glow); }
+.glow-accent { box-shadow: 0 0 25px var(--color-accent-glow); }
+
+/* ── Pulse animation ────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(1.8); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* ── Scan line animation ────────────────────────────────────────── */
+@keyframes scan-line {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-cyber) 50%, transparent 100%);
+  opacity: 0.6;
+  animation: scan-line 3s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Typing cursor blink ────────────────────────────────────────── */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '▊';
+  display: inline-block;
+  color: var(--color-cyber);
+  animation: blink-cursor 1s step-end infinite;
+  margin-left: 2px;
+  font-size: 0.85em;
+}
+
+/* ── Float animation ────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ── Button base ────────────────────────────────────────────────── */
+.btn-futuristic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+.btn-futuristic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+}
+.btn-futuristic:hover::after {
+  opacity: 1;
+}
